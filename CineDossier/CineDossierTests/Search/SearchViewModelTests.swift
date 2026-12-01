@@ -8,10 +8,6 @@
 import XCTest
 @testable import CineDossier
 
-private struct TestError: LocalizedError {
-    var errorDescription: String? { "Test error description" }
-}
-
 @MainActor
 final class SearchViewModelTests: XCTestCase {
     var sut: SearchViewModel!

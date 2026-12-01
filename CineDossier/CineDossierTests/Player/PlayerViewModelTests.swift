@@ -149,4 +149,25 @@ final class PlayerViewModelTests: XCTestCase {
         viewModel.handle(.didPlayToEnd)
         XCTAssertTrue(viewModel.shouldClose)
     }
+    
+    func testUpNextAppearsOnlyInsideThreshold() {
+        let itemA = PlaybackItem.stub()
+        let itemB = PlaybackItem.stub()
+        let (viewModel, _) = makeSUT(items: [itemA, itemB])
+        
+        viewModel.handle(.duration(100))
+        viewModel.handle(.time(80))
+        XCTAssertFalse(viewModel.isUpNextVisible)
+        viewModel.handle(.time(90))
+        XCTAssertTrue(viewModel.isUpNextVisible)
+    }
+
+    func testUpNextNeverAppearsOnLastItem() {
+        let itemA = PlaybackItem.stub()
+        let (viewModel, _) = makeSUT(items: [itemA])
+        
+        viewModel.handle(.duration(100))
+        viewModel.handle(.time(99))
+        XCTAssertFalse(viewModel.isUpNextVisible)
+    }
 }
