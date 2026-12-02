@@ -5,8 +5,6 @@
 A movie browser for iOS (tvOS coming) built on the TMDB API. A portfolio project
 focused on Clean Architecture, Swift Concurrency, SwiftUI, SwiftData and testing.
 
-<!-- TODO: screenshots / player GIF -->
-
 ## Features
 
 - **Home** – trending movies and genres
@@ -27,12 +25,11 @@ focused on Clean Architecture, Swift Concurrency, SwiftUI, SwiftData and testing
 
 ## Architecture
 
-<!-- TODO: layers diagram and short description -->
 Core / Data / Domain / Presentation, MVVM in the presentation layer.
 
 ## Getting started
 
-Requirements: Xcode TODO, iOS TODO+.
+Requirements: Xcode, iOS device/simulator.
 
 1. Get a TMDB API Read Access Token at https://www.themoviedb.org/settings/api
 2. Create `CineDossier/CineDossier/Secrets.swift` (it is git-ignored):
